@@ -45,6 +45,7 @@ createBtn.onclick = function () {
     products.push(productData);
     localStorage.productData = JSON.stringify(products)
     clear()
+    readData();
 }
 
 
@@ -64,7 +65,7 @@ function clear() {
 // Read Operation
 
 function readData() {
-    let table = '';
+    let table = ' ';
     for (let i = 0; i < products.length; i++) {
         table += 
         `<tr>
@@ -79,7 +80,7 @@ function readData() {
             <td><button>update</button></td>
             <td><button>delete</button></td>
          </tr>`;
-        document.getElementById('tbody').innerHTML = table
+        document.getElementById('tbody').innerHTML = table;
     }
 }
-readData()
+readData();
