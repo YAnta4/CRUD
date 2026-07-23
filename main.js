@@ -14,10 +14,10 @@ function priceCalc(){
     if (price.value != ''){
         let result = (+price.value + +taxes.value + +ads.value) - discount.value;
         total.innerHTML = result;
-        total.style.backgroundColor = 'green'
+        total.style.backgroundColor = 'green';
     }else{
-        total.innerHTML = ''
-        total.style.backgroundColor = '#973939'
+        total.innerHTML = '';
+        total.style.backgroundColor = '#973939';
     }
 }
 
@@ -25,9 +25,9 @@ function priceCalc(){
 
 let products;
 if (localStorage.productData != null){
-    products = JSON.parse(localStorage.productData)
+    products = JSON.parse(localStorage.productData);
 }else{
-    products = []
+    products = [];
 }
 
 
@@ -41,10 +41,10 @@ createBtn.onclick = function () {
         total: total.innerHTML,
         count: count.value,
         category: category.value
-    }
+    };
     products.push(productData);
-    localStorage.productData = JSON.stringify(products)
-    clear()
+    localStorage.productData = JSON.stringify(products);
+    clear();
     readData();
 }
 
@@ -52,14 +52,14 @@ createBtn.onclick = function () {
 // Clearing inputs after create
 
 function clear() {
-        title.value = ''
-        price.value = ''
-        taxes.value = ''
-        ads.value = ''
-        discount.value = ''
-        total.innerHTML = ''
-        count.value = ''
-        category.value = ''
+        title.value = '';
+        price.value = '';
+        taxes.value = '';
+        ads.value = '';
+        discount.value = '';
+        total.innerHTML = '';
+        count.value = '';
+        category.value = '';
 }
 
 // Read Operation
