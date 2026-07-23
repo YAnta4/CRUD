@@ -60,3 +60,26 @@ function clear() {
         count.value = ''
         category.value = ''
 }
+
+// Read Operation
+
+function readData() {
+    let table = '';
+    for (let i = 0; i < products.length; i++) {
+        table += 
+        `<tr>
+            <td>${i}</td>
+            <td>${products[i].title}</td>
+            <td>${products[i].price}</td>
+            <td>${products[i].taxes}</td>
+            <td>${products[i].ads}</td>
+            <td>${products[i].discount}</td>
+            <td>${products[i].total}</td>
+            <td>${products[i].category}</td>
+            <td><button>update</button></td>
+            <td><button>delete</button></td>
+         </tr>`;
+        document.getElementById('tbody').innerHTML = table
+    }
+}
+readData()
