@@ -44,6 +44,7 @@ createBtn.onclick = function () {
     };
     products.push(productData);
     localStorage.productData = JSON.stringify(products);
+    // total.style.background = '#973939'
     clear();
     readData();
 }
@@ -69,7 +70,7 @@ function readData() {
     for (let i = 0; i < products.length; i++) {
         table += 
         `<tr>
-            <td>${i}</td>
+            <td>${i + 1}</td>
             <td>${products[i].title}</td>
             <td>${products[i].price}</td>
             <td>${products[i].taxes}</td>
@@ -80,7 +81,16 @@ function readData() {
             <td><button>update</button></td>
             <td><button onclick="deleteSngl(${i})">delete</button></td>
          </tr>`;
-        document.getElementById('tbody').innerHTML = table;
+    }
+    document.getElementById('tbody').innerHTML = table;
+    let delAllBlock = document.getElementById('delAllBlock')
+    if (products.length > 0) {
+        delAllBlock.innerHTML = `
+        <button onclick="deleteAll()">Delete All (${products.length})</button>
+        `
+        delAllBlock.style.margin = '20px 0'
+    }else{
+        delAllBlock.innerHTML = ''
     }
 }
 readData();
@@ -90,5 +100,13 @@ readData();
 function deleteSngl(i){
     products.splice(i, 1)
     localStorage.productData = JSON.stringify(products)
+    readData()
+}
+
+// Delete All Function
+
+function deleteAll(){
+    localStorage.removeItem(products)
+    products.splice(0)
     readData()
 }
