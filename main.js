@@ -78,9 +78,17 @@ function readData() {
             <td>${products[i].total}</td>
             <td>${products[i].category}</td>
             <td><button>update</button></td>
-            <td><button>delete</button></td>
+            <td><button onclick="deleteSngl(${i})">delete</button></td>
          </tr>`;
         document.getElementById('tbody').innerHTML = table;
     }
 }
 readData();
+
+// Delete product function
+
+function deleteSngl(i){
+    products.splice(i, 1)
+    localStorage.productData = JSON.stringify(products)
+    readData()
+}
