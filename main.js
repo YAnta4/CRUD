@@ -44,7 +44,6 @@ createBtn.onclick = function () {
     };
     products.push(productData);
     localStorage.productData = JSON.stringify(products);
-    // total.style.background = '#973939'
     clear();
     readData();
 }
@@ -61,6 +60,8 @@ function clear() {
         total.innerHTML = '';
         count.value = '';
         category.value = '';
+
+        priceCalc()
 }
 
 // Read Operation
