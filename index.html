@@ -31,11 +31,11 @@
         </section>
 
         <section class="outputs">
-            <input type="text" id="searchBlock" placeholder="Search ..">
+            <input onkeyup="searchData(this.value)" type="text" id="searchBlock" placeholder="Search ..">
             
             <div class="searchType">
-                <button id="search-title">Search by Title</button>
-                <button id="search-category">Search by category</button>
+                <button onclick="getSearchMode(this.id)" id="search-title">Search by Title</button>
+                <button onclick="getSearchMode(this.id)" id="search-category">Search by category</button>
             </div>
             
             <div id="delAllBlock"></div>
