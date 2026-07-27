@@ -135,7 +135,7 @@ function deleteSngl(i){
 // Delete All Function
 
 function deleteAll(){
-    localStorage.clear(products)
+    localStorage.clear()
     products.splice(0)
     readData()
 }
@@ -172,7 +172,7 @@ function updateData(i) {
 
 // search
 
-let searchMode;
+let searchMode = 'title';
 
 function getSearchMode(id){
     let search = document.getElementById('searchBlock')
@@ -216,7 +216,7 @@ function searchData(value) {
             if (products[i].category.includes(value.toLowerCase())) {
                 table += `
                 <tr>
-                <td>${i}</td>
+                <td>${i + 1}</td>
                 <td>${products[i].title}</td>
                 <td>${products[i].price}</td>
                 <td>${products[i].taxes}</td>
